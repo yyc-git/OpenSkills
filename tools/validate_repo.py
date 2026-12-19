@@ -4,14 +4,18 @@
 检查：
   1. skills/<category>/<name>/SKILL.md 存在，frontmatter 必须含 name/description/license/tags
   2. name 与目录名一致；license=MIT；description 非空且不超 200 字符
-  3. 正文必须含「何时用」「怎么用」「判据/坑」三段标题
+  3. 正文必须含「何时用」「怎么用」「判据/坑」三段标题；「判据」段必须有可执行/可量化证据
+     （命令、退出码、阈值、观察点至少一种），纯叙述 = FAIL
   4. 代码围栏都带语言标注
-  5. README.md 的索引表覆盖到每一个 skill（按名字）
+  5. README.md 的索引表覆盖到每一个 skill（按名字；--skip-readme 可关）
   6. 站内相对链接（docs/ 与 skills/ 内）指向的本地文件存在
   7. --links 时检查 http(s) 外链（默认跳过，网络不稳定时用 --no-links）
 
 用法：
-  python tools/validate_repo.py [--links] [--root <dir>]
+  python tools/validate_repo.py [--links] [--root <dir>] [--only <子目录>]
+                                [--skip-readme] [--any-license]
+  --any-license  不强制 license: MIT（你的仓库用别的许可时）
+  --skip-readme  不检查 README 是否列出每个 skill（布局不同时）
 退出码：0 全过；1 有失败项。
 """
 from __future__ import annotations
@@ -26,6 +30,14 @@ REQUIRED_H2 = [("何时用", re.compile(r"^##\s+.*何时用", re.M)),
                ("怎么用", re.compile(r"^##\s+.*怎么用", re.M))]
 FENCE_OPEN_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})([^\n]*)$")
 URL_RE = re.compile(r"https?://[^\s)\]>\"']+")
+CRITERIA_HEAD_RE = re.compile(r"^##\s+[^\n]*判据[^\n]*$", re.M)
+# 判据证据：代码围栏、行内命令、退出码、阈值/数字量纲、比较符，至少命中一种
+CRITERIA_EVIDENCE_RE = re.compile(
+    r"(```|`[^`\n]{2,}`|exit\s*code|退出码|exit\s*=?\s*\d"
+    r"|(?:node|python3?|npm|npx|git|curl|grep|rg)\s+"
+    r"|\d+\s*(?:ms|s|秒|MB|KB|GB|%|条|个|行|次)|==|>=|<=|≥|≤)",
+    re.I,
+)
 
 
 def parse_frontmatter(text: str):
@@ -53,7 +65,7 @@ def find_skills(root: str):
     return sorted(out)
 
 
-def check_skill(root: str, d: str, errors, warns):
+def check_skill(root: str, d: str, errors, warns, any_license: bool = False):
     rel = os.path.relpath(d, root).replace("\\", "/")
     path = os.path.join(d, "SKILL.md")
     text = open(path, encoding="utf-8", errors="ignore").read()
@@ -67,8 +79,8 @@ def check_skill(root: str, d: str, errors, warns):
             errors.append(f"{rel}: frontmatter 缺 {k}")
     if fm.get("name") and fm["name"].strip("'\"") != name:
         errors.append(f"{rel}: frontmatter name={fm['name']} != 目录名 {name}")
-    if fm.get("license") and fm["license"].strip("'\"") not in ("MIT", "mit"):
-        errors.append(f"{rel}: license={fm['license']} 应为 MIT")
+    if (not any_license) and fm.get("license") and fm["license"].strip("'\"") not in ("MIT", "mit"):
+        errors.append(f"{rel}: license={fm['license']} 应为 MIT（或用 --any-license 放宽）")
     desc = fm.get("description", "")
     if len(desc) > 200:
         warns.append(f"{rel}: description {len(desc)} 字符 > 200")
@@ -77,6 +89,16 @@ def check_skill(root: str, d: str, errors, warns):
             errors.append(f"{rel}: 缺 `## {label}` 段")
     if not re.search(r"^##\s+.*(判据|坑)", body, re.M):
         errors.append(f"{rel}: 缺 `## 判据` 或 `## 常见坑` 段")
+    # 判据证据力门禁：判据段不能只是叙述，必须有可执行/可量化的证据
+    crit = CRITERIA_HEAD_RE.search(body)
+    if crit:
+        rest = body[crit.end():]
+        nxt = re.search(r"^##\s+", rest, re.M)
+        section = rest[:nxt.start()] if nxt else rest
+        if not CRITERIA_EVIDENCE_RE.search(section):
+            errors.append(
+                f"{rel}: 「判据」段没有可执行/可量化证据（命令、退出码、阈值、观察点至少一种）→ 会退化成提示词散文"
+            )
     fence = None
     in_fence = False
     block_no = 0
@@ -147,6 +169,7 @@ def main():
     ap.add_argument("--links", action="store_true")
     ap.add_argument("--only", default="", help="只检查指定子目录（相对 root，如 skills/testing）")
     ap.add_argument("--skip-readme", action="store_true")
+    ap.add_argument("--any-license", action="store_true", help="不强制 license: MIT")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
     errors, warns = [], []
@@ -157,7 +180,7 @@ def main():
     if not skills:
         errors.append("skills/ 下没有找到 SKILL.md")
     for d in skills:
-        check_skill(root, d, errors, warns)
+        check_skill(root, d, errors, warns, any_license=args.any_license)
     if not args.skip_readme:
         check_readme(root, skills, errors)
     if args.links:

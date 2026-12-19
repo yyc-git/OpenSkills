@@ -205,6 +205,19 @@ docs/sanitize-rules.md            公开化改写规则
 | [`tripo-unit-model-pipeline`](skills/3d-assets/tripo-unit-model-pipeline/SKILL.md) | Use when 处理 Tripo 生成的角色模型上传/扭曲诊断。stretch 度量、参数实测值、轴/尺度/rest 差异与谱系判族。 |
 <!-- INDEX:END -->
 
+## 把门禁用在你自己的仓库
+
+这两个脚本不依赖本仓库，拷走就能用（只用 Python 标准库）：
+
+```bash
+python tools/scan_sensitive.py --root <你的仓库> --rules tools/你的词表.txt --list   # HIGH 必须 0
+python tools/validate_repo.py --root <你的仓库> --skip-readme --any-license --only skills/某分类
+```
+
+- 去敏扫描按**词表**匹配（`级别|正则|说明`），仓库自带的词表是示例，换仓库必须换成自己的词表；它不是密钥扫描器，真实密钥泄露请搭配 `gitleaks` / `trufflehog`。
+- 结构校验会查 frontmatter、必需段、代码语言标注、相对链接，以及**「判据」段是否有可执行/可量化证据**（命令、退出码、阈值、观察点至少一种，纯叙述 = FAIL）。
+- 完整接入说明（含 pre-commit 与 CI 片段）见 [docs/use-on-your-own-repo.md](docs/use-on-your-own-repo.md)；CI 配置见 `.github/workflows/validate.yml`。
+
 ## 声明
 
 - 这些 skill 来自真实项目里的经验，已做去敏与泛化改写；**不保证**在你的技术栈、版本、平台上同样成立，请用「判据」自己验证。

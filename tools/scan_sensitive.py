@@ -4,7 +4,12 @@
 用法：
   python tools/scan_sensitive.py            # 扫全仓，有 HIGH 命中 → exit 1
   python tools/scan_sensitive.py --list     # 只报命中行
+  python tools/scan_sensitive.py --root <dir> --rules <你的词表.txt>   # 扫别的仓库
+  python tools/scan_sensitive.py --json     # 机器可读输出（CI 用）
   python tools/scan_sensitive.py --self-test
+
+规则文件格式（每行 `级别|正则|说明`）：HIGH = 必须清零；REVIEW = 允许但要人工确认。
+仓库自带的 tools/sensitive-patterns.txt 是示例词表，换到别的仓库请换成自己的词表。
 
 退出码：0 = 无 HIGH 命中；1 = 有 HIGH 命中；2 = 规则/参数错误。
 """
@@ -54,10 +59,16 @@ def iter_text_files(root: str):
                 yield os.path.join(dp, name)
 
 
-def scan(root: str, rules):
+def scan(root: str, rules, skip_paths=()):
     hits = []
-    allow = {"yyc-git": ("yyc-git/OpenSkills",)}
+    skip_abs = {os.path.abspath(p) for p in skip_paths}
+    allow = {
+        "yyc-git": ("yyc-git/OpenSkills",),          # 本仓库自己的公开地址
+        "yangyuanchao": ("yangyuanchao.cn/blog/",),  # 作者公开博客的系列文章链接
+    }
     for path in iter_text_files(root):
+        if os.path.abspath(path) in skip_abs:
+            continue
         rel = os.path.relpath(path, root).replace("\\", "/")
         try:
             text = open(path, encoding="utf-8", errors="ignore").read()
@@ -100,15 +111,27 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--max-review", type=int, default=-1)
     ap.add_argument("--only", default="", help="只扫指定子目录（相对 root，如 skills/testing）")
+    ap.add_argument("--rules", default=RULES_FILE, help="词表文件路径（默认仓库自带示例词表）")
+    ap.add_argument("--json", action="store_true", help="输出 JSON（CI 用）")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
-    rules = load_rules()
-    hits = scan(args.root, rules)
+    rules = load_rules(args.rules)
+    hits = scan(args.root, rules, skip_paths=[args.rules])
     if args.only:
         only = args.only.replace("\\", "/").strip("/")
         hits = [h for h in hits if h[1].startswith(only + "/")]
     highs, reviews = summarize(hits)
+    if args.json:
+        import json
+        print(json.dumps({
+            "high": [{"file": h[1], "line": h[2], "rule": h[3], "text": h[5]} for h in highs],
+            "review": [{"file": h[1], "line": h[2], "rule": h[3], "text": h[5]} for h in reviews],
+            "high_count": len(highs),
+            "review_count": len(reviews),
+            "pass": not highs,
+        }, ensure_ascii=False, indent=2))
+        return 1 if highs else 0
 
     for level in ("HIGH", "REVIEW"):
         group = highs if level == "HIGH" else reviews

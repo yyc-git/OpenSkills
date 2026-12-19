@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 去敏扫描（HIGH 必须 0）
+        run: python tools/scan_sensitive.py --list
+      - name: 结构 + 判据校验
+        run: python tools/validate_repo.py
+      - name: README 索引与 skills 一致
+        run: |
+          python tools/gen_readme.py --write
+          git diff --exit-code README.md

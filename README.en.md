@@ -205,6 +205,19 @@ Also published on Zhihu and Cnblogs (links in the master index article).
 | [`tripo-unit-model-pipeline`](skills/3d-assets/tripo-unit-model-pipeline/SKILL.md) | Use when handling Tripo character models. Stretch metrics, measured params, axis, scale and rest-pose diff. | [repo](https://github.com/yyc-git/OpenSkills/tree/main/skills/3d-assets/tripo-unit-model-pipeline) |
 <!-- INDEX:END -->
 
+## Use the gates on your own repo
+
+Both scripts are self-contained (Python standard library only) and work on any repo:
+
+```bash
+python tools/scan_sensitive.py --root <your-repo> --rules tools/your-patterns.txt --list   # HIGH must be 0
+python tools/validate_repo.py --root <your-repo> --skip-readme --any-license --only skills/<category>
+```
+
+- The scanner matches a **word list** (`LEVEL|regex|note`); the bundled list is an example — replace it with your own. It is not a secret scanner; pair it with `gitleaks` / `trufflehog` for real credential leaks.
+- The validator checks frontmatter, required sections, code fence languages, relative links, and that the **「判据」 (verification) section contains executable/measurable evidence** — a command, exit code, threshold or observable; prose alone fails.
+- Full guide: [docs/use-on-your-own-repo.md](docs/use-on-your-own-repo.md); CI config: `.github/workflows/validate.yml`.
+
 ## Disclaimer
 
 - These skills come from real project experience and have been sanitized and generalized; they are **not guaranteed** to hold on your stack, versions or platform, so verify them yourself against the criteria.
