@@ -1,0 +1,54 @@
+# 敏感词规则：每行 `级别|正则|说明`
+# 级别 HIGH = 公开前必须 0 命中；REVIEW = 允许但必须人工确认
+# 修改规则后跑 tools/scan_sensitive.py --self-test
+
+HIGH|GTS-Play|内部项目名
+HIGH|gts-|内部 skill 前缀
+HIGH|meta3d|内部项目名
+HIGH|Meta3D|内部项目名
+HIGH|mmd_tool|内部工具名
+HIGH|packages/|内部目录结构
+HIGH|笔记/|内部笔记路径
+HIGH|D:\\\\Github|本机私有路径
+HIGH|/d/Github|本机私有路径
+HIGH|C:\\\\Users\\\\one|本机用户名
+HIGH|/c/Users/one|本机用户名
+HIGH|yangyuanchao|个人域名/账号
+HIGH|yyc-git|个人仓库账号
+HIGH|yyc_admin|后台会话键
+HIGH|395976266|私人邮箱号
+HIGH|chaogex|私人微信
+HIGH|夏绘|私人角色名
+HIGH|Xiahui|私人角色名
+HIGH|XiaoMei|私人角色名
+HIGH|小妹|私人角色名
+HIGH|余老师|私人称呼
+HIGH|杨元超|真实姓名（除 LICENSE）
+HIGH|兄弟|私人称呼
+HIGH|\.teo-credentials|凭据文件
+HIGH|z_c0|知乎登录 cookie
+HIGH|secretId|云凭据字段
+HIGH|secretKey|云凭据字段
+HIGH|AKID[A-Za-z0-9]|腾讯云密钥
+HIGH|skill-exec-state|内部状态文件
+HIGH|oc-dispatch|内部脚本
+HIGH|oc-continue|内部脚本
+HIGH|notify\.ps1|内部通知脚本
+HIGH|notify\.cjs|内部通知脚本
+HIGH|meta3d-local|云环境 id
+REVIEW|tcloudbaseapp|云托管默认域名（无 env id 可保留）
+HIGH|4222|内部端口
+HIGH|9222|内部调试端口
+HIGH|9223|内部调试端口
+HIGH|4098|内部服务端口
+REVIEW|OpenCode|工具名（可保留为示例，需确认不是内部脚本路径）
+REVIEW|Hermes|工具名（可保留为背景说明）
+REVIEW|CloudBase|云产品名（可保留）
+REVIEW|EdgeOne|云产品名（可保留）
+REVIEW|cookie|登录态描述（需确认无值）
+REVIEW|token|凭据描述（需确认无值）
+REVIEW|password|口令描述（需确认无值）
+REVIEW|secret|密钥描述（需确认无值）
+REVIEW|api[_-]?key|密钥描述（需确认无值）
+REVIEW|\.tmp/|临时目录（应改占位符）
+REVIEW|https?://|外链（逐条确认不指向私有/个人资源）
