@@ -1,5 +1,7 @@
 # OpenSkills
 
+简体中文 | [English](README.en.md)
+
 一组从真实项目里沉淀出来的 **AI 编码智能体 skill**（给人和 agent 都能读的操作手册）。
 每个 skill 都是 `SKILL.md` 一份：**何时用 → 怎么用 → 判据 → 常见坑**，能被 Claude Code、Codex、OpenCode、Hermes 等支持「skills 目录」的 agent 直接加载，也能当普通文档读。
 
@@ -23,7 +25,8 @@ git clone https://github.com/yyc-git/OpenSkills.git
 ```
 skills/<分类>/<name>/SKILL.md     每个 skill 一份主文档（必需）
 skills/<分类>/<name>/references/  可选：背景资料、清单、模板
-tools/                            去敏扫描、结构校验、README 索引生成
+tools/                            去敏扫描、结构校验、README 索引生成（中文 / 英文）
+tools/descriptions.en.json        英文一句话说明（README.en.md 索引用）
 docs/sanitize-rules.md            公开化改写规则
 ```
 
@@ -32,7 +35,21 @@ docs/sanitize-rules.md            公开化改写规则
 文章按主题介绍每一类的做法；每篇只展开讲解代表性 skill，其余给索引。
 
 <!-- ARTICLES:START -->
-（文章发布后回填：索引文章 + 各主题文章的个人站 / 知乎 / 博客园链接）
+### 系列文章（2026-12-19）
+
+- 总索引（精华）: [OpenSkills 总索引：97 个 AI 工程 skill 的分类、链接与阅读路线](https://yangyuanchao.cn/blog/2026-12-19-OpenSkills-总索引-97-个-AI-工程-skill-的分类-链接与阅读路线)
+- AI 智能体协作与可验证交付: [让 AI 智能体交付可验证：复现、自证与审核的 10 个 skill](https://yangyuanchao.cn/blog/2026-12-19-让-AI-智能体交付可验证-复现-自证与审核的-10-个-skill)
+- 开发流程 feat/fix/refactor: [AI 写代码的 feat / fix / refactor 流程：从方案到审核](https://yangyuanchao.cn/blog/2026-12-19-AI-写代码的-feat-fix-refactor-流程-从方案到审核)
+- 验收、回归与 E2E: [验收、回归与 E2E：AI 交付后怎么验才算数](https://yangyuanchao.cn/blog/2026-12-19-验收-回归与-E2E-AI-交付后怎么验才算数)
+- 测试有效性: [测试全绿仍漏 bug：假绿、契约与回归定位](https://yangyuanchao.cn/blog/2026-12-19-测试全绿仍漏-bug-假绿-契约与回归定位)
+- 并行开发工作台: [多会话并行开发：worktree、依赖链接与 git 安全](https://yangyuanchao.cn/blog/2026-12-19-多会话并行开发-worktree-依赖链接与-git-安全)
+- Webpack 与浏览器排障: [Webpack 与浏览器排障：循环依赖、陈旧产物与 COEP](https://yangyuanchao.cn/blog/2026-12-19-Webpack-与浏览器排障-循环依赖-陈旧产物与-COEP)
+- 站点上线与云运维: [站点上线与云运维：云函数、域名可达性与 SEO](https://yangyuanchao.cn/blog/2026-12-19-站点上线与云运维-云函数-域名可达性与-SEO)
+- Windows 本机排障: [Windows 本机排障：PowerShell、断网与进程取证](https://yangyuanchao.cn/blog/2026-12-19-Windows-本机排障-PowerShell-断网与进程取证)
+- 内容生产与跨平台发布: [内容生产与跨平台发布：抓取、写作与自动发布](https://yangyuanchao.cn/blog/2026-12-19-内容生产与跨平台发布-抓取-写作与自动发布)
+- 3D 资产管线: [3D 资产管线：glTF、Blender 与程序化建模验收](https://yangyuanchao.cn/blog/2026-12-19-3D-资产管线-glTF-Blender-与程序化建模验收)
+
+文章同步发布在知乎与博客园（链接见总索引）。
 <!-- ARTICLES:END -->
 
 ## Skill 索引

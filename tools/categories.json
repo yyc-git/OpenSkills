@@ -1,12 +1,12 @@
 [
-  {"dir": "agent-workflow", "title": "AI 智能体协作与可验证交付"},
-  {"dir": "dev-workflow", "title": "开发流程：feat / fix / refactor 与方案审核"},
-  {"dir": "acceptance", "title": "验收、回归与 E2E"},
-  {"dir": "testing", "title": "测试有效性：假绿、契约与根因定位"},
-  {"dir": "worktree-git", "title": "并行开发工作台：worktree / monorepo / 多会话 git"},
-  {"dir": "webpack-frontend", "title": "Webpack 与浏览器工程排障"},
-  {"dir": "cloud-ops", "title": "站点上线与云运维"},
-  {"dir": "windows", "title": "Windows 本机排障与自动化"},
-  {"dir": "content-publishing", "title": "内容生产与跨平台发布"},
-  {"dir": "3d-assets", "title": "3D 资产与程序化建模"}
+  {"dir": "agent-workflow", "title": "AI 智能体协作与可验证交付", "titleEn": "Agent collaboration and verifiable delivery"},
+  {"dir": "dev-workflow", "title": "开发流程：feat / fix / refactor 与方案审核", "titleEn": "Dev workflow: feat / fix / refactor and plan review"},
+  {"dir": "acceptance", "title": "验收、回归与 E2E", "titleEn": "Acceptance, regression and E2E"},
+  {"dir": "testing", "title": "测试有效性：假绿、契约与根因定位", "titleEn": "Test validity: fake green, contracts and root cause"},
+  {"dir": "worktree-git", "title": "并行开发工作台：worktree / monorepo / 多会话 git", "titleEn": "Parallel dev workbench: worktree / monorepo / multi-session git"},
+  {"dir": "webpack-frontend", "title": "Webpack 与浏览器工程排障", "titleEn": "Webpack and browser engineering troubleshooting"},
+  {"dir": "cloud-ops", "title": "站点上线与云运维", "titleEn": "Site launch and cloud operations"},
+  {"dir": "windows", "title": "Windows 本机排障与自动化", "titleEn": "Windows local troubleshooting and automation"},
+  {"dir": "content-publishing", "title": "内容生产与跨平台发布", "titleEn": "Content production and cross-platform publishing"},
+  {"dir": "3d-assets", "title": "3D 资产与程序化建模", "titleEn": "3D assets and procedural modeling"}
 ]
