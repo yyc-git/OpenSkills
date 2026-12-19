@@ -50,6 +50,8 @@ Articles introduce each category by theme; each one walks through a few represen
 - 3D asset pipeline: [3D asset pipeline](https://yangyuanchao.cn/blog/2026-12-19-3D-资产管线-glTF-Blender-与程序化建模验收)
 
 Also published on Zhihu and Cnblogs (links in the master index article).
+- Gates and criteria: [More worth copying than 97 skills: sanitize & validate gates](https://yangyuanchao.cn/blog/2026-12-19-比开源-97-个-skill-更值得抄的-把去敏与结构校验做成门禁)
+
 <!-- ARTICLES:END -->
 
 ## Skill index

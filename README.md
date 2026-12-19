@@ -50,6 +50,8 @@ docs/sanitize-rules.md            公开化改写规则
 - 3D 资产管线: [3D 资产管线：glTF、Blender 与程序化建模验收](https://yangyuanchao.cn/blog/2026-12-19-3D-资产管线-glTF-Blender-与程序化建模验收)
 
 文章同步发布在知乎与博客园（链接见总索引）。
+- 门禁与判据: [比开源 97 个 skill 更值得抄的：把去敏与结构校验做成门禁](https://yangyuanchao.cn/blog/2026-12-19-比开源-97-个-skill-更值得抄的-把去敏与结构校验做成门禁)
+
 <!-- ARTICLES:END -->
 
 ## Skill 索引
